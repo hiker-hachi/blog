@@ -369,6 +369,19 @@ const otherPosts = [...sameCategory, ...rest].slice(0, 3);
 				:global(.photo-pair.pp-fill img.img-portrait) {
 					width: 100% !important;
 				}
+				/* pp-side：スマホでも2枚を横に並べる（小さい写真用。弥山の生もみじで使用・2026-11-30） */
+				:global(.photo-pair.pp-side) {
+					flex-direction: row;
+					flex-wrap: nowrap;
+				}
+				:global(.prose .photo-pair.pp-side img) {
+					width: calc(50% - 6px) !important;
+					flex: none;
+				}
+				/* pp-side に pp-mid を足すと、1枚だけの写真をスマホで7割の幅にする（弥山の座布団・2026-12-02） */
+				:global(.prose .photo-pair.pp-side.pp-mid img) {
+					width: 70% !important;
+				}
 				:global(.gear-grid) {
 					grid-template-columns: repeat(2, 1fr);
 					gap: 10px;

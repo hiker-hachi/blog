@@ -9,7 +9,7 @@
 // ここで既定を960pxにしておくと sizes が "(min-width: 960px) 960px, 100vw" になる。
 // 高精細画面向けの 1200w / 1600w / 1920w は Astro が srcset に入れてくれるので画質は落ちない。
 // 個別に width を書いた場合はそちらが優先される。
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 
 const { src, width, ...rest } = Astro.props;
 
@@ -17,6 +17,11 @@ const { src, width, ...rest } = Astro.props;
 const intrinsicWidth = typeof src === 'object' && src !== null && 'width' in src ? Number(src.width) : undefined;
 const requested = width ?? 960;
 const finalWidth = intrinsicWidth ? Math.min(requested, intrinsicWidth) : requested;
+
+// 2026-12-06 AVIF（WebPの約半分の大きさ・見た目は同じ）を出し、対応していない古い端末（iOS 15以前など）には今までのWebPを出す。
+// <source> は <img> の sizes を引き継がない（無いと100vw扱いで大きすぎる画像を選ぶ）ので、同じ sizes を明示して渡す。
+// <picture> が増えても今までのレイアウトが変わらないよう、global.css で picture を display: contents にしている。
+const sizes = rest.sizes ?? `(min-width: ${finalWidth}px) ${finalWidth}px, 100vw`;
 ---
 
-<Image src={src} width={finalWidth} {...rest} />
+<Picture src={src} width={finalWidth} formats={['avif']} fallbackFormat="webp" {...rest} sizes={sizes} />

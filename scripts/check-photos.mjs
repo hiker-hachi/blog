@@ -30,8 +30,9 @@ const MEASURE = `(async () => {
 		const shape = r.width / r.height / (i.naturalWidth / i.naturalHeight);
 		// 縮み：文章と並べた写真が、縮まなかった場合の幅に比べてどれだけ細くなったか
 		let squeeze = 1, textW = null;
-		const box = i.parentElement;
-		const texts = [...box.children].filter((c) => c.tagName !== 'IMG');
+		// 写真は <picture>（display: contents）で包まれているので、その外側を囲みとして見る
+		const box = i.parentElement.tagName === 'PICTURE' ? i.parentElement.parentElement : i.parentElement;
+		const texts = [...box.children].filter((c) => c.tagName !== 'IMG' && c.tagName !== 'PICTURE');
 		if (box.classList.contains('side-by-side') && texts.length && getComputedStyle(box).flexDirection === 'row') {
 			textW = Math.min(...texts.map((t) => t.getBoundingClientRect().width));
 			const prev = i.style.flexShrink;

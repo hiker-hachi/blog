@@ -9,6 +9,8 @@ export default defineConfig({
 	site: 'https://ichizanichie.com',
 	output: 'static',
 	image: {
+		// AVIFの変換は既定（effort 4）だとビルドが16分かかった。2にすると2分台で、大きさはほぼ同じ（2026-12-06実測）
+		service: { entrypoint: 'astro/assets/services/sharp', config: { avif: { effort: 2 } } },
 		layout: 'constrained',
 		breakpoints: [400, 600, 800, 1200, 1600],
 	},

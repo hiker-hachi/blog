@@ -135,7 +135,8 @@ const otherPosts = [...sameCategory, ...rest].slice(0, 3);
 				gap: 1.5em;
 				margin: 1em 0;
 			}
-			:global(.side-by-side > *) {
+			/* 写真は <picture>（display: contents）の中の <img> なので、picture > img も同じ扱いにする（2026-12-06） */
+			:global(.side-by-side > *), :global(.side-by-side > picture > img) {
 				min-width: 0;
 			}
 			/* 文章の列は幅0から伸ばす（2026-09-13）
@@ -145,7 +146,7 @@ const otherPosts = [...sameCategory, ...rest].slice(0, 3);
 			   文章は囲みの38%より細くしない（狭い画面で文章が帯にならないように）。
 			   スマホ（600px以下）は縦並びなので対象外。 */
 			@media (min-width: 601px) {
-				:global(.side-by-side > :not(img)) {
+				:global(.side-by-side > :not(img):not(picture)) {
 					flex: 1 1 0;
 					min-width: 38%;
 				}

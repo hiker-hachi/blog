@@ -103,7 +103,18 @@ function pageWeight(f, viewport, dpr) {
 	const h = readFileSync(f, 'utf8');
 	let total = Buffer.byteLength(h);
 	for (const m of h.matchAll(/href="(\/_astro\/[^"]+\.(?:css|woff2?))"/g)) total += size(m[1]) ?? 0;
-	for (const tag of h.match(/<img[^>]*>/g) ?? []) {
+	// <picture> の中は、ブラウザが最初に選ぶ <source>（AVIF）で数える。<img> は古い端末用の予備
+	const pics = h.match(/<picture[^>]*>[\s\S]*?<\/picture>/g) ?? [];
+	const rest = pics.reduce((acc, p) => acc.replace(p, ''), h);
+	const tags = [
+		...pics.map((p) => {
+			const src = p.match(/<source[^>]*>/)?.[0] ?? '';
+			const img = p.match(/<img[^>]*>/)?.[0] ?? '';
+			return src ? src.replace('<source', '<img') : img;
+		}),
+		...(rest.match(/<img[^>]*>/g) ?? []),
+	];
+	for (const tag of tags) {
 		const ss = tag.match(/srcset="([^"]+)"/);
 		if (ss) {
 			const cands = ss[1]

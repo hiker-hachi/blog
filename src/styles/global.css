@@ -187,3 +187,8 @@ hr {
 @media (min-width: 720px) {
   .scroll-hint { display: none; }   /* 画面が広く、スクロール不要なときは隠す */
 }
+
+/* 記事の写真は <picture> で包んでいる（ContentImage.astro）。箱を作らず、中の <img> が今までどおり直接並ぶようにする */
+.prose picture { display: contents; }
+/* 中の <source> が並べた写真のあいだで空の箱（すき間ひとつ分）にならないように。表示しなくても画像の選択には効く */
+.prose picture > source { display: none; }

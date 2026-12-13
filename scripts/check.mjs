@@ -261,6 +261,22 @@ if (noAlt) warns.push(`本文の写真で説明（alt）が無いもの: ${noAlt
 		const zen = text.match(/[０-９]+/g);
 		if (zen) warns.push(`全角の数字: ${lab} → ${[...new Set(zen)].join(' ')}`);
 
+		// ---- ハチさんと決めた記事の決まり（2026-12-13 追加・忘れないよう機械で見る） ----
+		// 写真の下の説明は日付が先（「2026年11月　弥山山頂」・12/2 決定）
+		for (const m of body.matchAll(/<figcaption[^>]*>([^<]*)<\/figcaption>/g)) {
+			const cap = m[1].trim();
+			if (/20\d\d年\d{1,2}月/.test(cap) && !/^20\d\d年\d{1,2}月　/.test(cap)) errors.push(`写真の説明は日付が先（「2026年11月　場所」）: ${lab} →「${cap}」`);
+		}
+		// レビュー記事に値段を書かない（12/12 決定。山行記の入山料などはよい）
+		if (titles[slug].startsWith('【レビュー】')) {
+			const yen = text.match(/[\d,，０-９]+(?:万)?円/g);
+			if (yen) errors.push(`レビュー記事に値段: ${lab} → ${[...new Set(yen)].join(' ')}`);
+		}
+		// 「いちいち」は使わない（12/12 本人「きらい」）
+		if (/いちいち/.test(text)) errors.push(`「いちいち」を使っている: ${lab}`);
+		// 題（title）に <br> を入れない（OGPに出てしまう）
+		if (/<br/i.test(titles[slug])) errors.push(`題（title）に <br> がある: ${lab}`);
+
 		// 一度直した言い間違い
 		for (const [re, right] of [[/背面版/g, '背面板'], [/(?<!ファースト)エイドセット/g, 'ファーストエイドキット'], [/ファーストエマージェンシーキット/g, 'ファーストエイドキット']]) {
 			if (re.test(text)) warns.push(`言い間違いかも: ${lab} →「${re.source.replace(/\(\?<!.*?\)/, '')}」は「${right}」では？`);

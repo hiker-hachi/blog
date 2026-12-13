@@ -12,6 +12,7 @@ import Image from '../../components/ContentImage.astro';
 import MoshimoThermosYamasen752 from '../../components/MoshimoThermosYamasen752.astro';
 import MoshimoMontbellAlpineThermo from '../../components/MoshimoMontbellAlpineThermo.astro';
 import MoshimoMontbellThermoCup250 from '../../components/MoshimoMontbellThermoCup250.astro';
+import thermoCup from '../../assets/komono-thermocup.jpg';
 import lunch from '../../assets/bottle-lunch.jpg';
 import thermos from '../../assets/bottle-thermos.jpg';
 import montbell from '../../assets/bottle-montbell.jpg';
@@ -56,6 +57,12 @@ import hand from '../../assets/bottle-hand.jpg';
 今回は、サーモスの山専ボトルとモンベルのアルパイン サーモボトルを比較しながら、実際に使って感じたことを紹介します。
 
 購入を迷っている方の参考になればうれしいです。
+
+<MoshimoThermosYamasen752 />
+
+モンベルのボトルやカップは、楽天やAmazonでは公式より高く売られていることがあります。購入するときは公式サイトで確認するのがおすすめです。
+
+<MoshimoMontbellAlpineThermo />
 
 ## 中栓の仕様にも違いがある
 
@@ -139,7 +146,11 @@ import hand from '../../assets/bottle-hand.jpg';
 
 コーヒーをよく淹れる方は、この違いもチェックしておきたいところです。
 
-コーヒーを飲むときは「モンベル ステンレスサーモカップ 250」を持参しています。飲み口付きの蓋もあるので、気温が低い場所でも冷めにくく、倒してしまったときにもこぼれにくいのが便利です。気になる方はリンクから見てみてくださいね。
+<div class="photo-pair">
+  <Image src={thermoCup} alt="モンベルのステンレスサーモカップと、飲み口付きのフタ" style="width: 600px; max-width: 100%; height: auto;" />
+</div>
+
+ボトルに付いているコップは、ドリップするには少し小さいので、コーヒーを飲むときは「モンベル ステンレスサーモカップ 250」を持参しています。飲み口付きのフタもあるので、気温が低い場所でも冷めにくく、倒してしまったときにもこぼれにくいのが便利です。気になる方はリンクから見てみてくださいね。
 
 <MoshimoMontbellThermoCup250 />
 
@@ -206,8 +217,6 @@ import hand from '../../assets/bottle-hand.jpg';
 ただし、保温効力や保冷効力は一定の条件で測定された数値です。実際の使用時には、お湯を入れる前の予熱や外気温などによっても変わります。
 
 <MoshimoThermosYamasen752 />
-
-モンベルのボトルやカップは、楽天やAmazonでは公式より高く売られていることがあります。購入するときは公式サイトで確認するのがおすすめです。
 
 <MoshimoMontbellAlpineThermo />
 

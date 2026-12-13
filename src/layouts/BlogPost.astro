@@ -549,6 +549,10 @@ const otherPosts = [...sameCategory, ...rest].slice(0, 3);
 				:global(br.sp-br) {
 					display: inline;
 				}
+				/* パソコンだけで改行（スマホでは消す）2026-12-13 */
+				:global(br.pc-br) {
+					display: none;
+				}
 				.title h1 {
 					text-wrap: initial;
 				}

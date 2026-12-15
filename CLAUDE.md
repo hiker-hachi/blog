@@ -42,5 +42,4 @@
 - heroImageは必ずBlogPost.astroからBaseHead.astroに渡すこと
 
 ## 今後の予定
-- クーリーvsホロ比較記事の執筆
 - （未定）アドセンスの再申請と英語版の公開は、ハチさんが決める

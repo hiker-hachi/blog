@@ -132,7 +132,7 @@ const posts = (await getCollection('blog'))
 				<ul>
 					{
 						posts.map((post) => (
-							<li data-tags={post.data.tags.join(',')}>
+							<li data-tags={post.data.tags.join(',')} data-pin-gear={post.id === 'my-favorite-gear' ? '' : undefined}>
 								<a href={`/blog/${post.id}/`}>
 									{post.data.heroImage && (
 										<Image width={720} height={360} position={post.data.heroImagePosition} src={post.data.heroImage} alt="" />
@@ -152,11 +152,21 @@ const posts = (await getCollection('blog'))
 		<script>
 			const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
 			const items = document.querySelectorAll<HTMLLIElement>('main ul li');
+			const list = document.querySelector<HTMLUListElement>('main ul');
+			// ギアレビューを選んだときは、愛用ギア一覧をいちばん上に固定する（2026-12-15）。ほかでは元の新しい順に戻す
+			const pinnedGear = document.querySelector<HTMLLIElement>('main ul li[data-pin-gear]');
 			buttons.forEach((btn) => {
 				btn.addEventListener('click', () => {
 					buttons.forEach((b) => b.classList.remove('active'));
 					btn.classList.add('active');
 					const filter = btn.dataset.filter;
+					if (list) {
+						if (filter === 'ギアレビュー' && pinnedGear) {
+							list.prepend(pinnedGear);
+						} else {
+							items.forEach((li) => list.appendChild(li));
+						}
+					}
 					items.forEach((li) => {
 						const tags = (li.dataset.tags || '').split(',');
 						li.style.display = filter === 'all' || tags.includes(filter ?? '') ? '' : 'none';

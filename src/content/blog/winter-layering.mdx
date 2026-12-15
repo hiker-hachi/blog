@@ -12,6 +12,7 @@ import Image from '../../components/ContentImage.astro';
 import MoshimoFinetrackCoolBraTank from '../../components/MoshimoFinetrackCoolBraTank.astro';
 import MoshimoMilletDrynamicTank from '../../components/MoshimoMilletDrynamicTank.astro';
 import MoshimoGeolineLWRound from '../../components/MoshimoGeolineLWRound.astro';
+import MoshimoSNSkiJump from '../../components/MoshimoSNSkiJump.astro';
 import MoshimoStaticAdrift from '../../components/MoshimoStaticAdrift.astro';
 import MoshimoAlpineLightPants from '../../components/MoshimoAlpineLightPants.astro';
 import MoshimoTyphon from '../../components/MoshimoTyphon.astro';
@@ -21,6 +22,7 @@ import outfitCold from '../../assets/winter-outfit-cold.jpg';
 import dryLayers from '../../assets/winter-drylayers.jpg';
 import wicTees from '../../assets/winter-wic-tees.jpg';
 import snMerino from '../../assets/winter-sn-merino.jpg';
+import geolineRoundFlat from '../../assets/geoline-round-flat.jpg';
 import verbPants from '../../assets/winter-verb-pants.jpg';
 import alpinePants from '../../assets/winter-alpinelight-pants.jpg';
 import typhon from '../../assets/winter-typhon.jpg';
@@ -152,10 +154,18 @@ import adriftFlat from '../../assets/adrift-crew-hero.jpg';
 ここは「冬だからこれ」と決めているわけではなく、天気や気温を見ながら選びます。
 
 <div class="photo-pair">
-  <Image src={snMerino} alt="スーパーナチュラルのメリノウール50%の長袖シャツ（ネイビー・山のイラスト入り）" class="img-h600" />
+  <Image src={geolineRoundFlat} alt="モンベルのジオライン L.W. ラウンドネックシャツ（黒）" style="width: 600px; max-width: 100%; height: auto;" />
 </div>
 
 <MoshimoGeolineLWRound />
+
+<div class="photo-pair">
+  <Image src={snMerino} alt="スーパーナチュラルのメリノウール50%の長袖シャツ（ネイビー・山のイラスト入り）" class="img-h600" />
+</div>
+
+柄違いで、同じ生地（140g/m²・メリノウール50％）の長袖です。
+
+<MoshimoSNSkiJump />
 
 ### ミドルレイヤー
 

@@ -37,7 +37,26 @@ if (typeof image === 'string') {
 
 <!-- Google tag (gtag.js) — 本番サイトのみ（localhostでは計測しない） -->
 <script is:inline>
-  if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+  // 自分の端末は数えない（2026-12-15）：?notrack=on を一度開くと、その端末からは GA4 に送らない。?notrack=off で元に戻す
+  // スマホのモバイル回線はアドレスが毎回変わり、GA4 のアドレスでの除外が効かないため
+  var ichizanNotrackParam = new URLSearchParams(location.search).get('notrack');
+  var ichizanNotrack = false;
+  try {
+    if (ichizanNotrackParam === 'on') localStorage.setItem('ichizan_notrack', '1');
+    if (ichizanNotrackParam === 'off') localStorage.removeItem('ichizan_notrack');
+    ichizanNotrack = localStorage.getItem('ichizan_notrack') === '1';
+  } catch (e) {}
+  if (ichizanNotrackParam === 'on' || ichizanNotrackParam === 'off') {
+    document.addEventListener('DOMContentLoaded', function () {
+      var d = document.createElement('div');
+      d.textContent = ichizanNotrack
+        ? 'この端末からのアクセスは、GA4で数えなくなりました'
+        : 'この端末からのアクセスを、GA4でまた数えるようにしました';
+      d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;padding:14px;background:#333;color:#fff;font-size:14px;text-align:center;z-index:9999';
+      document.body.appendChild(d);
+    });
+  }
+  if (!ichizanNotrack && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=G-FTKT91GLD3';

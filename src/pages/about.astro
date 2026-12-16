@@ -1,0 +1,50 @@
+---
+import { getEntry, render } from 'astro:content';
+import Layout from '../layouts/BlogPost.astro';
+import { PROFILE_POST_ID } from '../consts';
+
+// 本文は「はじめに」（src/content/blog/first-post.mdx）をそのまま使う。/blog/first-post/ は public/_redirects でここへ転送
+const entry = await getEntry('blog', PROFILE_POST_ID);
+if (!entry) throw new Error('first-post が見つかりません');
+const { Content } = await render(entry);
+---
+
+<Layout
+	title="プロフィール｜一山一会 — 50代の山支度"
+	displayTitle="プロフィール"
+	description="50代、162.5cm、九州拠点のハイカー hiker_hachi のプロフィール。2023年6月に登山を始め60座。乳がんの手術を経験し、自分の体と相談しながら、軽さ・機能性・信頼性で選んだ山道具を正直にレビューしています。"
+	pubDate={entry.data.pubDate}
+	heroImage={entry.data.heroImage}
+	heroImageCaption={entry.data.heroImageCaption}
+	isPage
+>
+	<p>50代、162.5cm。九州を拠点とするハイカー、hiker_hachi です。<br />
+	2023年6月に登山を始め、3年で60座の山を越えてきました。乳がんの手術を経験し、一度立ち止まったからこそ見えた景色があります。</p>
+	<p>私を支えてくれる相棒たち。その道具と共に歩む、登山や旅の軌跡をここに綴っています。</p>
+
+	<hr />
+
+	<Content />
+
+	<h2 class="mobile-center-h2">レビューの方針</h2>
+	<p>レビューは、メーカーの仕様を写すだけの記事にはせず、自分で使ってわかったことを中心に書いています。</p>
+	<p>当ブログにはアフィリエイト広告が含まれます。詳しくは<a href="/disclaimer">免責事項・広告表記</a>をご覧ください。</p>
+
+	<h2 class="mobile-center-h2">運営者情報</h2>
+	<table class="profile-table">
+		<tbody>
+			<tr><th>運営者</th><td>hiker_hachi</td></tr>
+			<tr><th>拠点</th><td>九州</td></tr>
+			<tr><th>登山開始</th><td>2023年6月（60座）</td></tr>
+			<tr><th>身長</th><td>162.5cm</td></tr>
+			<tr><th>お問い合わせ</th><td><a href="/contact">お問い合わせ</a></td></tr>
+			<tr><th>Instagram</th><td><a href="https://instagram.com/hiker_hachi" target="_blank" rel="noopener noreferrer">@hiker_hachi</a></td></tr>
+		</tbody>
+	</table>
+</Layout>
+
+<style>
+	.profile-table { width: 100%; border-collapse: collapse; margin: 1em 0 2em; }
+	.profile-table th, .profile-table td { padding: 0.6em 0.8em; border-bottom: 1px solid #e2ddd3; text-align: left; vertical-align: top; }
+	.profile-table th { width: 7.5em; font-weight: 600; white-space: nowrap; }
+</style>

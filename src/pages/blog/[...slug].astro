@@ -1,11 +1,12 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
 import BlogPost from '../../layouts/BlogPost.astro';
+import { PROFILE_POST_ID } from '../../consts';
 
 export async function getStaticPaths() {
 	const posts = await getCollection('blog');
 	return posts
-		.filter((post) => import.meta.env.DEV || !post.data.draft)
+		.filter((post) => (import.meta.env.DEV || !post.data.draft) && post.id !== PROFILE_POST_ID)
 		.map((post) => ({
 			params: { slug: post.id },
 			props: post,

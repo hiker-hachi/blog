@@ -4,9 +4,10 @@ import { getImage } from 'astro:assets';
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { PROFILE_POST_ID } from '../consts';
 
 // 公開済み記事を新しい順に取得
-const allPosts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+const allPosts = (await getCollection('blog', ({ id, data }) => !data.draft && id !== PROFILE_POST_ID)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 

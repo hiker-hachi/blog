@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { getImage } from 'astro:assets';
 import HomeContent from '../components/HomeContent.astro';
+import { PROFILE_POST_ID } from '../consts';
 import OgFallbackImage from '../assets/fuji-sea-of-clouds.jpg';
 
 // OGP画像。BaseHead.astro の既定画像と同じものを使う
@@ -11,13 +12,13 @@ const siteLd = {
 	'@context': 'https://schema.org',
 	'@graph': [
 		{ '@type': 'WebSite', name: '一山一会', alternateName: '一山一会：50代の山支度', url: 'https://ichizanichie.com/', inLanguage: 'ja' },
-		{ '@type': 'Person', name: 'hiker_hachi', url: 'https://ichizanichie.com/blog/first-post/', sameAs: ['https://instagram.com/hiker_hachi'] },
+		{ '@type': 'Person', name: 'hiker_hachi', url: 'https://ichizanichie.com/about/', sameAs: ['https://instagram.com/hiker_hachi'] },
 	],
 };
 const siteDescription = '50代・ソロで山を歩く「一山一会」の記録。富士山・屋久島・立山・くじゅうの山行記と、使い込んだ登山ギアのレビューをまとめています。';
 
 const posts = (await getCollection('blog'))
-	.filter((p) => !p.data.draft)
+	.filter((p) => !p.data.draft && p.id !== PROFILE_POST_ID)
 	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 const latest = posts.slice(0, 5).map((p) => ({

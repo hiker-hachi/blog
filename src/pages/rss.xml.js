@@ -1,9 +1,9 @@
 import { getCollection } from 'astro:content';
 import rss from '@astrojs/rss';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { PROFILE_POST_ID, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 export async function GET(context) {
-	const posts = await getCollection('blog');
+	const posts = (await getCollection('blog')).filter((p) => !p.data.draft && p.id !== PROFILE_POST_ID);
 	return rss({
 		title: SITE_TITLE,
 		description: SITE_DESCRIPTION,

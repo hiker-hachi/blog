@@ -8,7 +8,7 @@ import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import PrNotice from '../components/PrNotice.astro';
 import SaleNotice from '../components/SaleNotice.astro';
-import { PROFILE_POST_ID } from '../consts';
+import { categoryUrl, PROFILE_POST_ID } from '../consts';
 
 type Props = CollectionEntry<'blog'>['data'] & { id?: string; hasAffiliate?: boolean; isPage?: boolean };
 
@@ -27,6 +27,8 @@ const otherPosts = [...sameCategory, ...rest].slice(0, 3);
 	<head>
 		<BaseHead title={title} description={description} image={heroImage} imagePosition={heroImagePosition} type={isPage ? 'website' : 'article'} published={isPage ? undefined : pubDate} modified={updatedDate} />
 		<style>
+			.breadcrumb { font-size: 0.82em; color: rgb(var(--gray)); margin-bottom: 0.4em; }
+			.breadcrumb a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(0,0,0,0.2); }
 			.byline a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(0,0,0,0.25); }
 			.author-box { margin: 3em 0 1em; padding: 1.2em 1.3em; border: 1px solid #e2ddd3; border-radius: 8px; background: rgba(255,255,255,0.55); }
 			.author-box p { margin: 0; }
@@ -582,6 +584,11 @@ const otherPosts = [...sameCategory, ...rest].slice(0, 3);
 				</div>
 				<div class="prose">
 					<div class="title">
+						{!isPage && tags[0] && (
+							<nav class="breadcrumb" aria-label="パンくず">
+								<a href="/">ホーム</a><span aria-hidden="true"> › </span><a href={categoryUrl(tags[0])}>{tags[0]}</a>
+							</nav>
+						)}
 						{!isPage && <div class="date">
 							<FormattedDate date={pubDate} />
 							<span class="byline">・<a href="/about/">hiker_hachi</a></span>

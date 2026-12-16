@@ -1,0 +1,184 @@
+---
+// 記事一覧（/blog/）とカテゴリページ（/blog/category/…/）の共通の中身
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import BaseHead from './BaseHead.astro';
+import Footer from './Footer.astro';
+import FormattedDate from './FormattedDate.astro';
+import Header from './Header.astro';
+import { CATEGORIES } from '../consts';
+
+interface Props {
+	posts: CollectionEntry<'blog'>[];
+	title: string;
+	description: string;
+	active: 'all' | (typeof CATEGORIES)[number]['slug'];
+	heading?: string;
+	intro?: string;
+}
+const { posts, title, description, active, heading, intro } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ja">
+	<head>
+		<BaseHead title={title} description={description} />
+		<style>
+			main {
+				width: 960px;
+			}
+			.filter-buttons {
+				display: flex;
+				justify-content: center;
+				gap: 0.6em;
+				margin-bottom: 2rem;
+			}
+			.cat-head {
+				text-align: center;
+				margin: 0 auto 1.5rem;
+				max-width: 640px;
+			}
+			.cat-head h1 {
+				font-size: 1.6rem;
+				margin: 0 0 0.6rem;
+			}
+			.cat-head p {
+				margin: 0;
+				color: rgb(var(--gray-dark));
+				line-height: 1.9;
+				text-align: left;
+			}
+			.filter-btn {
+				text-decoration: none;
+				display: inline-block;
+				border: 1px solid rgb(var(--gray-light));
+				background: white;
+				color: rgb(var(--gray-dark));
+				border-radius: 999px;
+				padding: 0.4em 1.2em;
+				font-size: 0.9em;
+				cursor: pointer;
+				transition: 0.2s ease;
+			}
+			.filter-btn:hover {
+				border-color: var(--accent);
+				color: var(--accent);
+			}
+			.filter-btn.active {
+				background: var(--accent);
+				border-color: var(--accent);
+				color: white;
+			}
+			ul {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 2rem;
+				list-style-type: none;
+				margin: 0;
+				padding: 0;
+			}
+			ul li {
+				width: calc(50% - 1rem);
+			}
+			ul li * {
+				text-decoration: none;
+				transition: 0.2s ease;
+			}
+			ul li:first-child {
+				width: 100%;
+				margin-bottom: 1rem;
+				text-align: center;
+			}
+			ul li:first-child img {
+				width: 100%;
+			}
+			ul li:first-child .title {
+				font-size: 1.8rem;
+			}
+			ul li img {
+				margin-bottom: 0.5rem;
+				border-radius: 12px;
+			}
+			ul li a {
+				display: block;
+			}
+			.title {
+				margin: 0;
+				color: rgb(var(--black));
+				line-height: 1.4;
+				font-size: 1.4rem;
+				text-align: center;
+			}
+			.date {
+				margin: 0;
+				color: rgb(var(--gray));
+			}
+			ul li a:hover h4,
+			ul li a:hover .date {
+				color: rgb(var(--accent));
+			}
+			ul a:hover img {
+				box-shadow: var(--box-shadow);
+			}
+			@media (max-width: 720px) {
+				ul {
+					gap: 0.5em;
+				}
+				ul li {
+					width: 100%;
+					text-align: center;
+				}
+				ul li:first-child {
+					margin-bottom: 0;
+				}
+				ul li:first-child .title {
+					font-size: 1rem;
+				}
+				.title {
+					font-size: 1rem;
+					line-height: 1.4;
+				}
+				:global(.title br) {
+					display: block;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section>
+				{heading && (
+					<div class="cat-head">
+						<h1>{heading}</h1>
+						{intro && <p>{intro}</p>}
+					</div>
+				)}
+				<nav class="filter-buttons" aria-label="カテゴリ">
+					<a class={`filter-btn${active === 'all' ? ' active' : ''}`} href="/blog/" aria-current={active === 'all' ? 'page' : undefined}>すべて</a>
+					{CATEGORIES.map((c) => (
+						<a class={`filter-btn${active === c.slug ? ' active' : ''}`} href={`/blog/category/${c.slug}/`} aria-current={active === c.slug ? 'page' : undefined}>{c.heading}</a>
+					))}
+				</nav>
+				<ul>
+					{
+						posts.map((post) => (
+							<li>
+								<a href={`/blog/${post.id}/`}>
+									{post.data.heroImage && (
+										<Image width={720} height={360} position={post.data.heroImagePosition} src={post.data.heroImage} alt="" />
+									)}
+									<h4 class="title" set:html={post.data.displayTitle ?? post.data.title} />
+									<p class="date">
+										<FormattedDate date={post.data.pubDate} />
+									</p>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>

@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import PostListPage from '../../../components/PostListPage.astro';
+import { CATEGORIES, PROFILE_POST_ID } from '../../../consts';
+
+export function getStaticPaths() {
+	return CATEGORIES.map((c) => ({ params: { category: c.slug }, props: { cat: c } }));
+}
+const { cat } = Astro.props;
+
+const posts = (await getCollection('blog'))
+	.filter((post) => (import.meta.env.DEV || !post.data.draft) && post.id !== PROFILE_POST_ID && post.data.tags.includes(cat.tag))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+// ギアレビューでは、愛用ギア一覧をいちばん上に固定する（2026-12-15 から）
+const pinned = posts.filter((p) => cat.slug === 'gear-review' && p.id === 'my-favorite-gear');
+const ordered = [...pinned, ...posts.filter((p) => !pinned.includes(p))];
+---
+
+<PostListPage
+	posts={ordered}
+	title={`${cat.heading}の記事一覧｜一山一会：50代の山支度`}
+	description={cat.intro}
+	active={cat.slug}
+	heading={cat.heading}
+	intro={cat.intro}
+/>

@@ -38,7 +38,9 @@ if (typeof image === 'string') {
 }
 
 // 構造化データ（記事のときだけ）：書いた人と公開日を検索エンジンに伝える
-const authorLd = { '@type': 'Person', name: 'hiker_hachi', url: new URL('/blog/first-post/', Astro.site).toString() };
+const authorLd = { '@type': 'Person', name: 'hiker_hachi', url: new URL('/about/', Astro.site).toString(), sameAs: ['https://instagram.com/hiker_hachi'] };
+// プロフィール（/about/）には運営者を
+const profileLd = Astro.url.pathname.replace(/\/$/, '') === '/about' && { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: authorLd };
 const articleLd = published && {
 	'@context': 'https://schema.org',
 	'@type': 'BlogPosting',
@@ -128,6 +130,7 @@ const articleLd = published && {
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
 {noindex && <meta name="robots" content="noindex, follow" />}
+{profileLd && <script type="application/ld+json" set:html={JSON.stringify(profileLd)} />}
 {articleLd && <script type="application/ld+json" set:html={JSON.stringify(articleLd)} />}
 
 <!-- Primary Meta Tags -->

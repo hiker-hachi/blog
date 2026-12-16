@@ -13,11 +13,12 @@ interface Props {
 	image?: ImageMetadata | string;
 	imagePosition?: string;
 	type?: string;
+	noindex?: boolean;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const { title, description, image = FallbackImage, imagePosition, type = 'website' } = Astro.props;
+const { title, description, image = FallbackImage, imagePosition, type = 'website', noindex = false } = Astro.props;
 
 // OGP用に画像を最適化
 let ogImageUrl: string;
@@ -109,6 +110,7 @@ if (typeof image === 'string') {
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
+{noindex && <meta name="robots" content="noindex, follow" />}
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>

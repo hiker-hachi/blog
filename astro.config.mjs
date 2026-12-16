@@ -14,7 +14,8 @@ export default defineConfig({
 		layout: 'constrained',
 		breakpoints: [400, 600, 800, 1200, 1600],
 	},
-	integrations: [mdx(), sitemap()],
+	// /links/ はインスタのプロフィール用（記事一覧と重なるので検索には出さない）
+	integrations: [mdx(), sitemap({ filter: (page) => !page.endsWith('/links/') })],
 	fonts: [
 		{
 			provider: fontProviders.local(),

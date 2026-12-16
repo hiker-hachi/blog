@@ -4,14 +4,8 @@ interface Props {
 }
 
 const { date } = Astro.props;
+// 日本語の日付（2026年12月16日）。記事の日付は UTC の0時で入っているので UTC で読む
+const text = `${date.getUTCFullYear()}年${date.getUTCMonth() + 1}月${date.getUTCDate()}日`;
 ---
 
-<time datetime={date.toISOString()}>
-	{
-		date.toLocaleDateString('en-us', {
-			year: 'numeric',
-			month: 'short',
-			day: 'numeric',
-		})
-	}
-</time>
+<time datetime={date.toISOString()}>{text}</time>

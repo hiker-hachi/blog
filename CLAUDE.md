@@ -18,6 +18,13 @@
 - Google Search Console登録・サイトマップ送信済み
 - もしもアフィリエイト連携済み（楽天市場・楽天トラベル・Yahoo!ショッピング・Amazon）。楽天直・ヤフー直・Amazon直の契約はしていない
 - Twitter Card設定済み
+- 固定ページ（2026-12-16）：/about/（プロフィール。本文は first-post.mdx をそのまま表示。/blog/first-post/ は public/_redirects で301）・/privacy・/contact・/disclaimer（免責事項・広告表記）。BlogPost.astro に isPage を渡すと日付・著者・「他の記事を読む」を出さない
+- first-post は consts.ts の PROFILE_POST_ID で記事一覧・RSS・関連記事・/links/ から外している
+- カテゴリページ：/blog/category/trip/（山行記）・/blog/category/gear-review/（ギアレビュー、愛用ギア一覧を先頭に固定）。見出しと説明文は consts.ts の CATEGORIES。記事の上にパンくず
+- 記事の日付の横に hiker_hachi、本文の最後に著者の枠（About the writer）。著者名は hiker_hachi（本人確定）
+- 構造化データ：トップ WebSite＋Person、/about/ ProfilePage、記事 BlogPosting（著者→/about/）
+- /links/ はインスタ用。noindex・サイトマップから除外
+- 日付は日本語（2026年12月16日）：FormattedDate.astro
 
 ## アフィリエイト
 - もしものリンクを24記事・46コンポーネントに設置済み（2026-09-07時点）

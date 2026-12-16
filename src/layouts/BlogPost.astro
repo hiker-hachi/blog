@@ -32,9 +32,9 @@ const otherPosts = [...sameCategory, ...rest].slice(0, 3);
 			.byline a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(0,0,0,0.25); }
 			.author-box { margin: 3em 0 1em; padding: 1.2em 1.3em; border: 1px solid #e2ddd3; border-radius: 8px; background: rgba(255,255,255,0.55); }
 			.author-box p { margin: 0; }
-			.author-label { font-size: 0.8em; letter-spacing: 0.08em; color: #888; }
+			.author-label { font-size: 0.75em; letter-spacing: 0.16em; text-transform: uppercase; color: #888; }
 			.author-name { font-weight: 600; font-size: 1.1em; margin-top: 0.2em !important; }
-			.author-text { font-size: 0.92em; line-height: 1.8; margin-top: 0.6em !important; }
+			.author-text { font-size: 0.92em; line-height: 1.8; margin-top: 0.6em !important; text-wrap: pretty; }
 			.author-links { display: flex; flex-wrap: wrap; gap: 0.4em 1.5em; margin-top: 0.8em !important; font-size: 0.92em; }
 			main {
 				width: calc(100% - 2em);
@@ -608,7 +608,7 @@ const otherPosts = [...sameCategory, ...rest].slice(0, 3);
 					<SaleNotice />
 					{!isPage && (
 						<aside class="author-box">
-							<p class="author-label">この記事を書いた人</p>
+							<p class="author-label">About the writer</p>
 							<p class="author-name">hiker_hachi</p>
 							<p class="author-text">50代、162.5cm。九州拠点のハイカー。2023年6月に登山を始め、60座を歩きました。乳がんの手術を経験し、自分の体と相談しながら「軽さ・機能性・信頼性」で選んだ道具を、良い点も気になる点も正直に書いています。</p>
 							<p class="author-links"><a href="/about/">プロフィールを読む →</a><a href="/blog/my-favorite-gear/">愛用ギア一覧 →</a></p>

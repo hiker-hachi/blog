@@ -9,9 +9,9 @@ import Header from '../components/Header.astro';
 import PrNotice from '../components/PrNotice.astro';
 import SaleNotice from '../components/SaleNotice.astro';
 
-type Props = CollectionEntry<'blog'>['data'] & { id?: string; hasAffiliate?: boolean };
+type Props = CollectionEntry<'blog'>['data'] & { id?: string; hasAffiliate?: boolean; isPage?: boolean };
 
-const { title, description, pubDate, updatedDate, heroImage, heroImagePosition, heroImageLarge, heroImageCaption, displayTitle, tags = [], id, hasAffiliate = false } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, heroImagePosition, heroImageLarge, heroImageCaption, displayTitle, tags = [], id, hasAffiliate = false, isPage = false } = Astro.props;
 
 const allPosts = (await getCollection('blog'))
 	.filter((p) => (import.meta.env.DEV || !p.data.draft) && p.id !== id && p.data.title !== title)
@@ -24,7 +24,7 @@ const otherPosts = [...sameCategory, ...rest].slice(0, 3);
 
 <html lang="ja">
 	<head>
-		<BaseHead title={title} description={description} image={heroImage} imagePosition={heroImagePosition} type="article" />
+		<BaseHead title={title} description={description} image={heroImage} imagePosition={heroImagePosition} type={isPage ? 'website' : 'article'} />
 		<style>
 			main {
 				width: calc(100% - 2em);
@@ -574,7 +574,7 @@ const otherPosts = [...sameCategory, ...rest].slice(0, 3);
 				</div>
 				<div class="prose">
 					<div class="title">
-						<div class="date">
+						{!isPage && <div class="date">
 							<FormattedDate date={pubDate} />
 							{
 								updatedDate && (
@@ -583,7 +583,7 @@ const otherPosts = [...sameCategory, ...rest].slice(0, 3);
 									</div>
 								)
 							}
-						</div>
+						</div>}
 						<h1 set:html={displayTitle ?? title} />
 						<hr />
 					</div>
@@ -591,7 +591,7 @@ const otherPosts = [...sameCategory, ...rest].slice(0, 3);
 					<slot />
 					<SaleNotice />
 				</div>
-				{otherPosts.length > 0 && (
+				{!isPage && otherPosts.length > 0 && (
 					<div class="other-posts">
 						<h2>他の記事を読む</h2>
 						<ul>

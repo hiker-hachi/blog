@@ -8,7 +8,7 @@ import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import PrNotice from '../components/PrNotice.astro';
 import SaleNotice from '../components/SaleNotice.astro';
-import { categoryUrl, PROFILE_POST_ID } from '../consts';
+import { categoryUrl, MOUNTAIN_COUNT, PROFILE_POST_ID } from '../consts';
 
 type Props = CollectionEntry<'blog'>['data'] & { id?: string; hasAffiliate?: boolean; isPage?: boolean };
 
@@ -610,7 +610,7 @@ const otherPosts = [...sameCategory, ...rest].slice(0, 3);
 						<aside class="author-box">
 							<p class="author-label">About the writer</p>
 							<p class="author-name">hiker_hachi</p>
-							<p class="author-text">50代、162.5cm。九州拠点のハイカー。2023年6月に登山を始め、72座を歩きました。乳がんの手術を経験し、自分の体と相談しながら「軽さ・機能性・信頼性」で選んだ道具を、良い点も気になる点も正直に書いています。</p>
+							<p class="author-text">50代、162.5cm。九州拠点のハイカー。2023年6月に登山を始め、{MOUNTAIN_COUNT}座を歩きました。乳がんの手術を経験し、自分の体と相談しながら「軽さ・機能性・信頼性」で選んだ道具を、良い点も気になる点も正直に書いています。</p>
 							<p class="author-links"><a href="/about/">プロフィールを読む →</a><a href="/blog/my-favorite-gear/">愛用ギア一覧 →</a></p>
 						</aside>
 					)}

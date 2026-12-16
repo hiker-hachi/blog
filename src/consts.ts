@@ -27,3 +27,6 @@ export const categoryUrl = (tag: string) => {
 	const c = CATEGORIES.find((x) => x.tag === tag);
 	return c ? `/blog/category/${c.slug}/` : '/blog/';
 };
+
+// 登った山の数。トップ・プロフィール・著者の枠・はじめにの本文がここを読む（ハチさんに聞いて更新。2026-12-16 時点で72座）
+export const MOUNTAIN_COUNT = 72;

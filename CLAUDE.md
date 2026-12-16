@@ -25,6 +25,7 @@
 - 構造化データ：トップ WebSite＋Person、/about/ ProfilePage、記事 BlogPosting（著者→/about/）
 - /links/ はインスタ用。noindex・サイトマップから除外
 - 日付は日本語（2026年12月16日）：FormattedDate.astro
+- 登った山の数は consts.ts の MOUNTAIN_COUNT（トップ・/about/・著者の枠・はじめに本文が読む）。ハチさんが「〇座になった」と言ったらここだけ直す
 
 ## アフィリエイト
 - もしものリンクを24記事・46コンポーネントに設置済み（2026-09-07時点）

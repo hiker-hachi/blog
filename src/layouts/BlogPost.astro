@@ -24,7 +24,7 @@ const otherPosts = [...sameCategory, ...rest].slice(0, 3);
 
 <html lang="ja">
 	<head>
-		<BaseHead title={title} description={description} image={heroImage} imagePosition={heroImagePosition} type={isPage ? 'website' : 'article'} />
+		<BaseHead title={title} description={description} image={heroImage} imagePosition={heroImagePosition} type={isPage ? 'website' : 'article'} published={isPage ? undefined : pubDate} modified={updatedDate} />
 		<style>
 			main {
 				width: calc(100% - 2em);

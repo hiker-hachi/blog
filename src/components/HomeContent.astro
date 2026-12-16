@@ -28,7 +28,15 @@ const { posts } = Astro.props;
 				<div class="nav-sub">50代の山支度</div>
 			</div>
 		</div>
-		<div class="nav-since">Since 2023.06 — A Field Journal</div>
+		<div class="nav-right">
+			<div class="nav-since">Since 2023.06 — A Field Journal</div>
+			<nav class="nav-links" aria-label="サイト内のページ">
+				<a href="/blog/">記事一覧</a>
+				<a href="/blog/my-favorite-gear/">愛用ギア</a>
+				<a href="/blog/first-post/">はじめに</a>
+				<a href="/contact">お問い合わせ</a>
+			</nav>
+		</div>
 	</header>
 
 	<section class="hero">
@@ -60,6 +68,10 @@ const { posts } = Astro.props;
 				<p>50代、162.5cm。九州を拠点とするハイカー。<br />2023年6月に登山を始め、3年で60座の山を越えてきました。乳がんの手術を経験し、一度立ち止まったからこそ見えた景色があります。</p>
 				<p>私を支えてくれる相棒たち。その道具と共に歩む、登山や旅の軌跡をここに綴っていきます。</p>
 			</div>
+			<div class="about-more">
+				<a class="sec-action" href="/blog/first-post/">はじめに（自己紹介）を読む →</a>
+				<a class="sec-action" href="/blog/my-favorite-gear/">愛用ギア一覧 →</a>
+			</div>
 		</div>
 	</section>
 
@@ -88,7 +100,11 @@ const { posts } = Astro.props;
 
 	<div class="index-strip">
 		<div class="index-label">Index</div>
-		<a class="index-link" href="/blog">記事一覧</a>
+		<div class="index-links">
+			<a class="index-link" href="/blog">記事一覧</a>
+			<a class="index-link" href="/blog/my-favorite-gear/">愛用ギア</a>
+			<a class="index-link" href="/blog/first-post/">はじめに</a>
+		</div>
 		<span class="sec-spacer"></span>
 		<a class="index-all" href="/blog">すべての記事を見る →</a>
 	</div>
@@ -101,6 +117,9 @@ const { posts } = Astro.props;
 		<div class="foot-right">
 			<a class="foot-ig" href="https://instagram.com/hiker_hachi" target="_blank" rel="noopener noreferrer">Instagram @hiker_hachi</a>
 			<div class="foot-links">
+				<a href="/blog/first-post/">はじめに</a>
+				<a href="/blog/my-favorite-gear/">愛用ギア</a>
+				<a href="/blog/">記事一覧</a>
 				<a href="/privacy">プライバシーポリシー</a>
 				<a href="/contact">お問い合わせ</a>
 			</div>
@@ -142,6 +161,12 @@ const { posts } = Astro.props;
 		gap: var(--gap2);
 	}
 	.nav-brand { display: flex; align-items: center; gap: 14px; }
+	.nav-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+	.nav-links { display: flex; gap: 18px; flex-wrap: wrap; font-family: var(--sans); font-size: 13px; letter-spacing: 0.08em; }
+	.nav-links a { color: var(--fg); text-decoration: none; border-bottom: 0.5px solid transparent; }
+	.nav-links a:hover { border-bottom-color: var(--fg); }
+	.about-more { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: var(--gap2); }
+	.index-links { display: flex; gap: 0; }
 	.mark { width: 38px; height: 38px; display: block; flex-shrink: 0; }
 	.nav-titles { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
 	.nav-title { font-family: var(--serif); font-size: 26px; letter-spacing: 0.1em; line-height: 1.1; white-space: nowrap; }
@@ -216,6 +241,10 @@ const { posts } = Astro.props;
 		.nav-title { font-size: 17px; }
 		.nav-sub { font-size: 11px; }
 		.nav-since { font-size: 9px; padding-left: 58px; }
+		.nav-right { align-items: flex-start; gap: 10px; width: 100%; }
+		.nav-links { gap: 6px 16px; font-size: 12px; padding-left: 58px; }
+		.index-strip { flex-wrap: wrap; row-gap: 10px; }
+		.index-links { gap: 14px; }
 		.hero { grid-template-columns: minmax(0, 1fr); }
 		.hero-text { padding-right: 0; }
 		.hero-h1 { font-size: clamp(36px, 9vw, 52px); }
@@ -233,7 +262,8 @@ const { posts } = Astro.props;
 		.post-cat-sp { display: block; font-family: var(--sans); font-size: 10px; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 2px; }
 		.post-title { font-size: 13px; }
 		.index-label { letter-spacing: 0.1em; padding-right: 12px; }
-		.index-link { font-size: 16px; padding-left: 0; }
+		.index-link { font-size: 15px; padding-left: 0; }
+		.index-links { padding-left: 12px; }
 		.index-all { font-size: 11px; letter-spacing: 0.06em; }
 	}
 </style>

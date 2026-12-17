@@ -92,7 +92,7 @@ for (const f of articleFiles()) {
 	// SaleNotice のスクリプト内にも 'af.moshimo.com' という文字列が出てくるので、
 	// 本物のリンク（アンカーのhref）とかんたんリンクの呼び出しだけを見る
 	const hasAffiliate = h.includes('href="//af.moshimo.com') || h.includes('msmaflink({');
-	const hasNotice = h.includes('アフィリエイト広告');
+	const hasNotice = /class="pr-notice[\s"]/.test(h); // PrNotice.astro の表記（文言が変わっても見つかるように）
 	if (hasAffiliate && !hasNotice) errors.push(`PR表記が無い: ${label(f)}`);
 	if (!hasAffiliate && hasNotice) warns.push(`アフィリが無いのにPR表記がある: ${label(f)}`);
 }

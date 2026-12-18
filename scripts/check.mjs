@@ -86,12 +86,12 @@ for (const f of htmlFiles) {
 }
 
 // ---------- 5. PR表記 ----------
-// もしものリンクがある記事には広告表記が要る（ステマ規制）
+// もしも・A8のリンクがある記事には広告表記が要る（ステマ規制）
 for (const f of articleFiles()) {
 	const h = readFileSync(f, 'utf8');
 	// SaleNotice のスクリプト内にも 'af.moshimo.com' という文字列が出てくるので、
 	// 本物のリンク（アンカーのhref）とかんたんリンクの呼び出しだけを見る
-	const hasAffiliate = h.includes('href="//af.moshimo.com') || h.includes('msmaflink({');
+	const hasAffiliate = h.includes('href="//af.moshimo.com') || h.includes('msmaflink({') || h.includes('href="https://px.a8.net/');
 	const hasNotice = /class="pr-notice[\s"]/.test(h); // PrNotice.astro の表記（文言が変わっても見つかるように）
 	if (hasAffiliate && !hasNotice) errors.push(`PR表記が無い: ${label(f)}`);
 	if (!hasAffiliate && hasNotice) warns.push(`アフィリが無いのにPR表記がある: ${label(f)}`);

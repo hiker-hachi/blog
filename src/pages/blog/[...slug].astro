@@ -17,9 +17,9 @@ type Props = CollectionEntry<'blog'>;
 const post = Astro.props;
 const { Content } = await render(post);
 
-// 本文に <Moshimo… コンポーネントがある記事だけ、冒頭に広告表記を出す。
-// もしものリンクはすべてこの形で入っているので、記事側に印を付ける必要はない。
-const hasAffiliate = (post.body ?? '').includes('<Moshimo');
+// 本文に <Moshimo… か <A8… コンポーネントがある記事だけ、冒頭に広告表記を出す。
+// もしも・A8のリンクはすべてこの形で入っているので、記事側に印を付ける必要はない。
+const hasAffiliate = /<(Moshimo|A8)/.test(post.body ?? '');
 ---
 
 <BlogPost {...post.data} id={post.id} hasAffiliate={hasAffiliate}>

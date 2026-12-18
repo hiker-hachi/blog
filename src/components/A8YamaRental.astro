@@ -1,0 +1,55 @@
+---
+// A8.net：やまどうぐレンタル屋（株式会社フィールド＆マウンテン）。2026-12-18 提携（即時提携）
+// 素材ID 004「富士登山道具レンタル」のテキストリンク。報酬＝レンタル金額5％
+// 広告表記（PrNotice）は [...slug].astro が本文の <A8… でも出す
+const href = 'https://px.a8.net/svt/ejp?a8mat=4BITNM+69NB1U+2EFO+5Z6WY';
+const pixel = 'https://www11.a8.net/0.gif?a8mat=4BITNM+69NB1U+2EFO+5Z6WY';
+---
+<div class="a8-card" data-a8-card="やまどうぐレンタル屋">
+	<p class="a8-card-name">やまどうぐレンタル屋</p>
+	<p class="a8-card-text">登山・トレッキング道具のレンタル。自宅への配送と、富士登山のシーズンは五合目（吉田口・富士宮口）での受け取り・返却に対応しています。</p>
+	<a class="a8-card-button" href={href} rel="nofollow sponsored noopener" target="_blank">富士登山道具レンタルを見る</a>
+</div>
+<script is:inline define:vars={{ pixel }}>
+// 表示の数（インプレッション）は本番だけ数える（もしものカードと同じ考え方）
+if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+	const img = new Image(1, 1);
+	img.src = pixel;
+	img.alt = '';
+}
+</script>
+<style>
+	.a8-card {
+		margin: 1.5em 0;
+		padding: 1em 1.2em;
+		border: 1px solid rgb(var(--gray-light));
+		border-radius: 8px;
+		background: #fff;
+		box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+	}
+	.a8-card-name {
+		margin: 0 0 0.4em;
+		font-weight: 700;
+		font-size: 1.05em;
+	}
+	.a8-card-text {
+		margin: 0 0 0.9em;
+		font-size: 0.9em;
+		line-height: 1.6;
+		color: rgb(var(--gray-dark));
+	}
+	.a8-card-button {
+		display: block;
+		padding: 0.6em 1em;
+		border-radius: 6px;
+		background: #f79256;
+		color: #fff;
+		font-weight: 700;
+		font-size: 0.95em;
+		text-align: center;
+		text-decoration: none;
+	}
+	.a8-card-button:hover {
+		opacity: 0.85;
+	}
+</style>

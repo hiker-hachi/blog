@@ -38,6 +38,9 @@ if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
 	/* 商品名の最後の1文字だけが次の行に落ちないように、メーカー名と商品名の間で折り返す */
 	.a8-card-item {
 		display: inline-block;
+		/* カタカナの途中で切らず、空白の所で折り返す（長すぎるときだけ途中で折る） */
+		word-break: keep-all;
+		overflow-wrap: anywhere;
 	}
 	.a8-card-text {
 		margin: 0 0 0.9em;

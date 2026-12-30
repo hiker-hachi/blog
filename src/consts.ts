@@ -30,3 +30,13 @@ export const categoryUrl = (tag: string) => {
 
 // 登った山の数。トップ・プロフィール・著者の枠・はじめにの本文がここを読む（ハチさんに聞いて更新。2026-12-16 時点で72座）
 export const MOUNTAIN_COUNT = 72;
+
+// 記事一覧（/blog/）の一番上に出す記事。2番目からは新しい順。空（''）にすると全部新しい順
+export const FEATURED_POST_ID = 'winter-layering';
+
+// 記事一覧（/blog/ とカテゴリページ）での位置だけを動かす記事。ここの日付で並べる（画面に出る公開日は変わらない）
+export const LIST_SORT_DATES: Record<string, string> = {
+	'finetrack-cool-fit-bra-review': '2026-12-01', // 宮島・弥山とジオラインのタイツの間（2026-12-30 本人）
+};
+export const listSortDate = (post: { id: string; data: { pubDate: Date } }) =>
+	new Date(LIST_SORT_DATES[post.id] ?? post.data.pubDate).valueOf();

@@ -1,11 +1,15 @@
 ---
 import { getCollection } from 'astro:content';
 import PostListPage from '../../components/PostListPage.astro';
-import { PROFILE_POST_ID, SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { FEATURED_POST_ID, listSortDate, PROFILE_POST_ID, SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
 
 const posts = (await getCollection('blog'))
 	.filter((post) => (import.meta.env.DEV || !post.data.draft) && post.id !== PROFILE_POST_ID)
-	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+	.sort(
+		(a, b) =>
+			Number(b.id === FEATURED_POST_ID) - Number(a.id === FEATURED_POST_ID) ||
+			listSortDate(b) - listSortDate(a),
+	);
 ---
 
 <PostListPage posts={posts} title={SITE_TITLE} description={SITE_DESCRIPTION} active="all" />
